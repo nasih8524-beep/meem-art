@@ -1,14 +1,301 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> PIXALORA</title>
+    <link rel="icon" type="image/x-icon" href="profile.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+<body class="landing-page-body">
+    <div class="animated-bg">
+        <div class="bg-slide"></div>
+        <div class="bg-slide"></div>
+        <div class="bg-slide"></div>
+    </div>
+    <div class="container">
+        
+        <h1 class="main-heading">Welcome to Pixalora</h1>
+        <p class="sub-heading">Turning raw footage into unforgettable narratives. We bring your vision to life, one frame at a time.</p>
+        <a href="home.html" class="cta-button">
+            Explore 
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 5L19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </a>
+    </div>
+<style>/* Reset and Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #000;
+        color: #fff;
+        text-align: center;
+        overflow-x: hidden;
+    }
+    
+    /* --- Landing Page Specific Styles --- */
+    
+    body.landing-page-body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        padding: 1rem;
+    }
+    
+    /* Animated Background for Landing Page */
+    .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+        background: #000;
+    }
+    
+    .animated-bg::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.8) 100%);
+        z-index: 1;
+    }
+    
+    .bg-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        animation: slide-show 24s linear infinite;
+        transform: scale(1.1);
+    }
+    
+    .bg-slide:nth-child(1) {
+        background-image: url('group pos.png');
+    }
+    
+    .bg-slide:nth-child(2) {
+        background-image: url('group pos 1.png');
+        animation-delay: 8s;
+    }
+    
+    .bg-slide:nth-child(3) {
+        background-image: url('group pos 2.png');
+        animation-delay: 16s;
+    }
+    
+    @keyframes slide-show {
+        0% { opacity: 0; transform: scale(1.1); }
+        15% { opacity: 0.6; }
+        33% { opacity: 0.6; transform: scale(1.05); }
+        48% { opacity: 0; transform: scale(1.1); }
+        100% { opacity: 0; transform: scale(1.1); }
+    }
+    
+    /* Main Container */
+    .container {
+        max-width: 900px;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        animation: fadeIn 1.5s ease-out forwards;
+        z-index: 1;
+        width: 100%;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Logo */
+    .logo {
+        width: 150px;
+        margin-bottom: 2rem;
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+    
+    /* Typography */
+    .main-heading {
+        font-size: 4.5rem;
+        font-weight: 900;
+        letter-spacing: -2px;
+        line-height: 1;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        background: linear-gradient(90deg, #fff, #bbb);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .sub-heading {
+        font-size: 1.1rem;
+        font-weight: 400;
+        max-width: 500px;
+        color: #b0b0b0;
+        margin-bottom: 3rem;
+        line-height: 1.7;
+    }
+    
+    /* CTA Button */
+    .cta-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 2.5rem;
+        background-color: transparent;
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 50px;
+        border: 2px solid #fff;
+        transition: all 0.4s ease;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    }
+    
+    .cta-button:hover {
+        background-color: #fff;
+        color: #000;
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+    }
+    
+    .cta-button svg {
+        margin-left: 0.6rem;
+        transition: transform 0.3s ease;
+    }
+    
+    .cta-button:hover svg { transform: translateX(5px); }
+    
+    
+    /* --- Gallery Page Styles --- */
+    
+    .gallery-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        padding: 3rem;
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        height: 250px;
+    }
+    
+    .gallery-item:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 25px 45px rgba(0, 0, 0, 0.7);
+    }
+    
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+    
+    .gallery-item:hover img {
+        transform: scale(1.1);
+    }
+    
+    .gallery-item-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 1.5rem;
+        background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+        color: #fff;
+        transform: translateY(20%);
+        opacity: 0;
+        transition: transform 0.4s ease, opacity 0.4s ease;
+        text-align: left;
+    }
+    
+    .gallery-item:hover .gallery-item-info {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    
+    .gallery-item-info h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+    
+    .gallery-item-info p {
+        font-size: 1rem;
+        color: #ccc;
+    }
+    
+    /* --- Responsive Styles --- */
+    
+    @media (max-width: 768px) {
+        .main-heading {
+            font-size: 3rem;
+            letter-spacing: -1px;
+        }
+    
+        .sub-heading {
+            font-size: 1rem;
+            max-width: 90%;
+        }
+    
+        .logo {
+            width: 120px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .main-heading {
+            font-size: 2.5rem;
+        }
+    
+        .sub-heading {
+            font-size: 0.9rem;
+        }
+    
+        .cta-button {
+            padding: 0.8rem 2rem;
+            font-size: 0.9rem;
+        }
+    
+        .container {
+            padding: 1rem;
+        }
+    }
+    </style>
 </body>
 </html>
