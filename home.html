@@ -235,6 +235,14 @@
             border-radius: 40px;
             box-shadow: 0 30px 50px -20px rgba(0,0,0,0.1);
             transition: transform 0.4s ease;
+            animation: float 6s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes float {
+          0% { transform: translateY(0px); }
+          50% { transform: translateY(-20px); }
+          100% { transform: translateY(0px); }
         }
 
         /* ========== FEATURE SECTION ========== */
@@ -522,8 +530,8 @@
                     <a href="work.html" class="btn-primary">Explore work<i class="fas fa-arrow-right" style="margin-left: 8px;"></i></a>
                 </div>
             </div>
-            <div class="hero-image reveal">
-                <img src="pixalora home.png" alt="modern abstract visual" style="object-fit: cover;">
+            <div class="hero-image reveal" id="heroImageContainer">
+                <img src="lo.png" alt="modern abstract visual" style="object-fit: cover;">
             </div>
         </div>
     </section>
@@ -620,6 +628,29 @@
             icon.classList.add('fa-bars');
         });
     });
+
+    // 3D tilt effect for hero image
+    const heroImageContainer = document.getElementById('heroImageContainer');
+    if (heroImageContainer) {
+        const heroImage = heroImageContainer.querySelector('img');
+        heroImageContainer.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = heroImageContainer.getBoundingClientRect();
+            const x = e.clientX - left;
+            const y = e.clientY - top;
+            const rotateX = (height / 2 - y) / (height / 2) * -8;
+            const rotateY = (x - width / 2) / (width / 2) * 8;
+            
+            heroImage.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+            heroImage.style.transition = 'transform 0.1s linear';
+            heroImage.style.animation = 'none'; // Pause floating animation on hover
+        });
+
+        heroImageContainer.addEventListener('mouseleave', () => {
+            heroImage.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            heroImage.style.transition = 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)';
+            heroImage.style.animation = 'float 6s ease-in-out infinite'; // Resume floating animation
+        });
+    }
 </script>
 </body>
 </html>
