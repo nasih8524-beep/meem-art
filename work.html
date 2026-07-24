@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>PIXALORA - Works</title>
-    <link rel="icon" type="image/x-icon" href="profile.png">
+    <title>DEZINO - Works</title>
+    <link rel="icon" type="image/x-icon" href="LOGO.png">
     <!-- Google Fonts: Modern, clean typography -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <!-- Font Awesome 6 (free icons) -->
@@ -12,10 +12,10 @@
     <style>
         :root {
             --primary-color: oklch(60% 0.25 290);
-            --accent-color: oklch(65% 0.28 260);
-            --secondary-color: oklch(75% 0.2 275);
-            --text-color: #ffffff;
-            --text-light-color: #cccccc;
+            --accent-color: oklch(75% 0.3 50);
+            --secondary-color: oklch(65% 0.28 260);
+            --text-color: oklch(92% 0.08 290);
+            --text-light-color: oklch(82% 0.08 290);
             --background-color: #000000;
             --surface-color: #111111;
             --border-color: #222222;
@@ -86,7 +86,7 @@
             transition: 0.2s;
         }
         .logo span {
-             background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+             background: linear-gradient(135deg, var(--accent-color), var(--primary-color), var(--secondary-color));
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
@@ -215,7 +215,7 @@
             height: 80px;
             border-radius: 50%;
             padding: 4px;
-            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            background: linear-gradient(45deg, var(--accent-color), var(--primary-color), var(--secondary-color));
             margin: 0 auto 12px;
         }
         .story-circle.viewed .img-container {
@@ -420,7 +420,7 @@
     <div class="container nav-wrapper">
         <div class="logo">
           
-            <span>PIXALORA</span>
+            <span>DEZINO</span>
         </div>
         <div class="menu-icon" id="menuToggle">
             <i class="fas fa-bars"></i>
@@ -430,7 +430,7 @@
             <a href="about.html" >About</a>
             <a href="work.html"class="active">Works</a>
             <a href="contact.html">Contact</a>
-            <a href="index.html" class="btn-outline-light">Back</a> 
+            <a href="index.html" class="btn-outline-light">Let's talk</a> 
         </div>
     </div>
 </nav>
@@ -440,25 +440,10 @@
     <section class="reels-section">
         <div class="container">
             <div class="section-header reveal">
-                <div class="section-sub"><i class="" style="margin-right: 6px;"></i> Creative Reels</div>
+                <div class="section-sub"><i class="" style="margin-right: 6px;"></i> Creative Projects</div>
                
             </div>
-            <div class="story-wrapper reveal">
-                <div class="story-circle" data-type="image" data-url="vini vs haki.png">
-                    <div class="img-container">
-                        <img src="vini vs haki.png" alt="Normal poster thumbnail">
-                    </div>
-                    <p>PIXALORA</p>
-                </div>
-                <div class="story-circle" data-type="image" data-url="portugal.png">
-                    <div class="img-container">
-                        <img src="portugal.png" alt="Creative poster thumbnail">
-                    </div>
-                    <p>PIAXLORA</p>
-                </div>
-               
-               
-            </div>
+            
         </div>
     </section>
 
@@ -471,54 +456,9 @@
         </div>
 
         <div class="masonry-grid">
-            <div class="grid-item" data-category="posters" data-type="image" data-url="T.png">
-                <img src="T.png" alt="Image 1">
-            </div>
-            <div class="grid-item" data-category="posters" data-type="image" data-url="T (1).png">
-                <img src="T (1).png" alt="Image 1">
-            </div>
-            <div class="grid-item" data-category="posters" data-type="image" data-url="T (2).png">
-                <img src="T (2).png" alt="Image 1">
-            </div>
-            <div class="grid-item" data-category="posters" data-type="image" data-url="create.png">
-                <img src="create.png" alt="Image 1">
-            </div>
-            <div class="grid-item" data-category="posters" data-type="image" data-url="argentina.png">
-                <img src="argentina.png" alt="Image 4">
-            </div>
-            <div class="grid-item" data-category="posters" data-type="image" data-url="dream.png">
-                <img src="dream.png" alt="Image 6">
-            </div>
-            <div class="grid-item" data-category="posters" data-type="image" data-url="germany.png">
-                <img src="germany.png" alt="Image 6">
-            </div>
-            <div class="grid-item" data-category="posters" data-type="image" data-url="terning.png">
-                <img src="terning.png" alt="Image 6">
-            </div>
-            <div class="grid-item" data-category="posters" data-type="image" data-url="portugal.png">
-                <img src="portugal.png" alt="Image 6">
-            </div>
-            <div class="grid-item" data-category="posters" data-type="image" data-url="group pos 1.png">
-                <img src="group pos 1.png" alt="Image 6">
-            </div>
-            <div class="grid-item" data-category="posters" data-type="image" data-url="france.png">
-                <img src="france.png" alt="Image 6">
-            </div>
-            <div class="grid-item" data-category="posters" data-type="image" data-url="espana.png">
-                <img src="espana.png" alt="Image 6">
-            </div> 
-            <div class="grid-item" data-category="posters" data-type="image" data-url="england.png">
-                <img src="england.png" alt="Image 6">
-            </div>
-            <div class="grid-item" data-category="posters" data-type="image" data-url="vd.png">
-                <img src="vd.png" alt="Image 6">
-            </div>
-            <div class="grid-item" data-category="posters" data-type="image" data-url="espana.png">
-                <img src="vini vs haki.png" alt="Image 6">
-            </div> 
-            <div class="grid-item" data-category="posters" data-type="image" data-url="mo vs br.png">
-                <img src="mo vs br.png" alt="Image 6">
-            </div> 
+            <div class="grid-item" data-category="posters" data-type="image" data-url="">
+                <img src="" alt="Image 1">
+           
             
            
         </div>

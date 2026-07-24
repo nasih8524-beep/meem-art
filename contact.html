@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>PIXALORA - contact</title>
-    <link rel="icon" type="image/x-icon" href="profile.png">
+    <title>DEZINO - contact</title>
+    <link rel="icon" type="image/x-icon" href="LOGO.png">
     <!-- Google Fonts: Modern, clean typography -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <!-- Font Awesome 6 (free icons) -->
@@ -13,10 +13,10 @@
     <style>
         :root {
             --primary-color: oklch(60% 0.25 290);
-            --accent-color: oklch(65% 0.28 260);
-            --secondary-color: oklch(75% 0.2 275);
-            --text-color: #ffffff;
-            --text-light-color: #cccccc;
+            --accent-color: oklch(75% 0.3 50);
+            --secondary-color: oklch(65% 0.28 260);
+            --text-color: oklch(92% 0.08 290);
+            --text-light-color: oklch(82% 0.08 290);
             --background-color: #000000;
             --surface-color: #111111;
             --border-color: #222222;
@@ -97,7 +97,7 @@ body {
     transition: 0.2s;
 }
 .logo span {
-     background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+     background: linear-gradient(135deg, var(--accent-color), var(--primary-color), var(--secondary-color));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -175,7 +175,7 @@ body {
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.03em;
-    background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+    background: linear-gradient(to right, var(--accent-color), var(--primary-color), var(--secondary-color));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -749,7 +749,7 @@ body {
             font-weight: 800;
             letter-spacing: -0.02em;
             max-width: 800px;
-            background: var(--text-color);
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color), var(--secondary-color));
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
@@ -1014,7 +1014,7 @@ body {
     <div class="container nav-wrapper">
         <div class="logo">
           
-           <span>PIXALORA</span>
+           <span>DEZINO</span>
         </div>
         <div class="menu-icon" id="menuToggle">
             <i class="fas fa-bars"></i>
@@ -1024,7 +1024,7 @@ body {
             <a href="about.html" >About</a>
             <a href="work.html">Works</a>
             <a href="contact.html"class="active">Contact</a>
-            <a href="index.html" class="btn-outline-light">Back</a> 
+            <a href="index.html" class="btn-outline-light">Let's talk</a> 
         </div>
     </div>
 </nav>
@@ -1050,15 +1050,15 @@ body {
                     <div class="info-title"><i class="fas fa-regular fa-compass"></i> Connect directly</div>
                     <div class="contact-detail-item">
                         <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                        <div class="detail-text"><h4>Email us</h4><a href="mailto:nasih8524@gmail.com"></a></div>
+                        <div class="detail-text"><h4>Email us</h4><a href="mailto:DezinoDesign@gmail.com"></a></div>
                     </div>
                     <div class="contact-detail-item">
                         <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
-                        <div class="detail-text"><h4>Call / Message</h4><p>9562912439</p></div>
+                        <div class="detail-text"><h4>Call / Message</h4><p>6238263689</p></div>
                     </div>
                     <div class="contact-detail-item">
                         <div class="contact-icon"><i class="fas fa-map-pin"></i></div>
-                        <div class="detail-text"><h4>Studio hub</h4><p>Chelari ,Kodakkad , kerala</p></div>
+                        <div class="detail-text"><h4>Studio </h4><p>Kerala,Malappuram, 676505</p></div>
                     </div>
                     <div class="social-links-contact">
                         <a href="#"><i class="fab fa-instagram"></i></a>
@@ -1112,7 +1112,7 @@ body {
         <div class="map-section reveal">
             <div class="map-placeholder">
                 <i class="fas fa-map-marked-alt" style="font-size: 42px; margin-bottom: 16px; opacity: 0.8;"></i>
-                <p><strong>PIXALORA— Creative hub</strong><br>chelari, kerala</p>
+                <p><strong>Dezino— Creative hub</strong><br>Malappuram, kerala</p>
                 <p style="font-size: 0.85rem; margin-top: 8px;">📍 Interactive map — minimalist design district</p>
             </div>
         </div>
@@ -1160,7 +1160,7 @@ body {
         const message = document.getElementById('message').value.trim();
 
         if(name && email && message) {
-            const mailtoLink = `mailto:nasih8524@gmail.com?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(message)}%0A%0AFrom: ${name} (${email})`;
+            const mailtoLink = `mailto:DezinoDesign@gmail.com?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(message)}%0A%0AFrom: ${name} (${email})`;
             window.location.href = mailtoLink;
             contactForm.reset();
         } else {

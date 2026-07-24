@@ -1,20 +1,30 @@
-# Project Overview
 
-This project is a creative, interactive business card built with modern HTML, CSS, and JavaScript.
+# Project Blueprint
 
-# Design and Features
+## Overview
 
-## V1 (Initial Version)
+This project is a modern, responsive, and visually appealing portfolio website for a design agency named DEZINO. It's built with HTML, CSS, and JavaScript, leveraging modern web standards to create a fast, interactive, and user-friendly experience.
 
-*   **Design:**
-    *   A 3D flipping business card.
-    *   The front of the card displays a profile image, the company name "LARANA, INC", and a date range. The design is inspired by the user-provided image, featuring a dark theme.
-    *   The back of the card contains contact information (Email, Phone, Website) and social media links.
-*   **Features:**
-    *   The card flips on hover to reveal the back.
+## Design and Style
 
-# Current Plan
+The design is bold, clean, and futuristic, using a dark theme that makes the content and vibrant colors pop.
 
-*   Create the HTML structure for the business card in `Creative Business Card.html`.
-*   Style the business card using modern CSS in `style.css`, including the flip animation.
-*   Create a `main.js` file for potential future interactivity.
+*   **Color Palette:** The color scheme is based on a gradient from yellow to pink to blue.
+    *   Primary Color: A vibrant magenta/pink.
+    *   Accent Color: A bright yellow/orange.
+    *   Secondary Color: A rich blue.
+*   **Typography:** The primary font is 'Inter', a clean and modern sans-serif font, used for its readability and contemporary feel.
+*   **Effects:**
+    *   **Glassmorphism:** The navigation bar has a blurred, semi-transparent background.
+    *   **Animations:** Subtle animations are used for scrolling, hovering, and revealing elements to create a dynamic and engaging experience.
+    *   **3D Tilt Effect:** A 3D tilt effect is applied to the hero image on the home page.
+
+## Features
+
+*   **Responsive Design:** The website is fully responsive and works on all devices, from mobile phones to desktops.
+*   **Web Components:** The site uses Web Components to create encapsulated and reusable UI elements.
+*   **Interactive Elements:** The site includes interactive elements like buttons with hover effects, social media icons, and a mobile-friendly navigation menu.
+
+## Current Plan
+
+*   Update the color scheme of the `home.html` and `about.html` pages to match the provided icon.
