@@ -1,374 +1,1142 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Media Hub · Sign In</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meem Art · Modern Calligraphy</title>
+  <!-- Font Awesome for subtle icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* ===== COLOR THEME: BLACK & CREAM ===== */
+    :root {
+      --bg-main: #000000;
+      --bg-card: #1a1a1a;
+      --bg-input: #2c2c2c;
+      --text-dark: #F5F5DC;
+      --text-medium: #e0e0c8;
+      --text-light: #c8c8b4;
+      --accent: #F5F5DC;
+      --accent-text: #000000;
+      --border-light: #3a3a3a;
+      --shadow: rgba(245, 245, 220, 0.2);
+      --shadow-hover: rgba(245, 245, 220, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, 'Noto Sans', sans-serif;
-      background: linear-gradient(145deg, #f0f4fa 0%, #e6ecf5 100%);
-      min-height: 100vh;
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* ===== LOADER ===== */
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-main);
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 1.5rem;
-      color: #1a2740;
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      border-radius: 2rem;
-      padding: 2.5rem 2rem 2.2rem;
-      box-shadow: 0 25px 50px -16px rgba(0, 40, 90, 0.25), 0 0 0 1px rgba(37, 99, 235, 0.06);
-      border: 1px solid #e6eef8;
-      animation: cardEnter 0.45s ease;
-    }
-
-    @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(16px) scale(0.98); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .brand {
-      display: flex;
       align-items: center;
-      gap: 0.9rem;
-      margin-bottom: 2rem;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
     }
 
-    .brand-icon {
-      width: 3.2rem;
-      height: 3.2rem;
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      border-radius: 1.1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 1.5rem;
-      box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.55);
-      flex-shrink: 0;
-    }
-
-    .brand h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .brand p {
-      font-size: 0.84rem;
-      color: #5b6d8c;
-      margin-top: 0.1rem;
-    }
-
-    .welcome {
-      margin-bottom: 1.8rem;
-    }
-
-    .welcome h2 {
-      font-size: 1.3rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.3rem;
-    }
-
-    .welcome p {
-      font-size: 0.9rem;
-      color: #7e8c9e;
-      line-height: 1.5;
-    }
-
-    .field {
-      margin-bottom: 1.25rem;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #3b4a66;
-      margin-bottom: 0.4rem;
-      letter-spacing: 0.01em;
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-wrap i {
-      position: absolute;
-      left: 1rem;
-      color: #8fa1b8;
-      font-size: 0.95rem;
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: color 0.2s ease;
     }
 
-    .input-wrap input {
-      width: 100%;
-      padding: 0.88rem 1rem 0.88rem 2.8rem;
-      border: 1.5px solid #dce4ed;
-      border-radius: 1rem;
-      font-size: 0.95rem;
-      font-family: inherit;
-      color: #1a2740;
-      background: #f9fcff;
-      transition: all 0.22s ease;
-      outline: none;
+    .loader-content {
+      text-align: center;
+    }
+
+    .loader-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 6px;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      animation: pulse 1.5s infinite alternate;
+    }
+
+    .loader-line {
+      width: 120px;
+      height: 2px;
+      background: var(--border-light);
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loader-line::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 40%;
+      background: var(--accent);
+      animation: slide 1.2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.6; letter-spacing: 4px; }
+      100% { opacity: 1; letter-spacing: 8px; }
+    }
+
+    @keyframes slide {
+      0% { left: -40%; }
+      100% { left: 100%; }
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
     }
     
-    .input-wrap #password {
-        padding-right: 3.2rem;
+    header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 1.5rem 2rem;
+        z-index: 100;
     }
 
-    .input-wrap input::placeholder {
-      color: #a8b5c7;
+    /* ===== NAVBAR ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: var(--bg-card);
+      border-radius: 50px;
+      max-width: 1100px;
+      margin: auto;
+      box-shadow: 0 5px 15px var(--shadow);
+    }
+
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      color: var(--text-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo img {
+        height: 35px;
+        margin-right: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-medium);
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-dark);
+    }
+    
+    .nav-button a {
+        background: var(--accent);
+        color: var(--accent-text);
+        padding: 0.7rem 1.5rem;
+        border-radius: 30px;
+        transition: background 0.3s, color 0.3s;
+    }
+    
+    .nav-button a:hover {
+        background: var(--text-dark);
+        color: var(--bg-card);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.7rem;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 5rem 0;
+    }
+    
+    #home {
+        padding: 0;
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.7rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      color: var(--text-dark);
+    }
+
+    .section-sub {
+      color: var(--text-light);
+      font-weight: 300;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-sub::after {
+      content: '';
+      flex: 0 0 40px;
+      height: 1px;
+      background: var(--border-light);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    
+    .hero-video-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+    }
+    
+    .hero-video-bg video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.5);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 auto;
+      max-width: 500px;
+      padding: 0 1rem;
+    }
+
+    .hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 4.4rem;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .hero-title i {
+      font-style: italic;
       font-weight: 400;
+      color: #ddd;
+      display: block;
+      font-size: 3.2rem;
+      margin-top: 0.25rem;
     }
 
-    .input-wrap input:hover {
-      border-color: #b8cbe0;
+    .hero-desc {
+      font-size: 1.15rem;
+      color: #eee;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      line-height: 1.7;
+      text-shadow: 0 1px 5px rgba(0,0,0,0.6);
     }
 
-    .input-wrap input:focus {
-      border-color: #2563eb;
-      background: #ffffff;
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      border: 1px solid #fdf9f3;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fdf9f3;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
     }
 
-    .input-wrap input:focus + i,
-    .input-wrap:focus-within i {
-      color: #2563eb;
+    .btn:hover {
+      background: #fdf9f3;
+      color: #1a1a1a;
     }
 
-    .toggle-pw {
-      position: absolute;
-      right: 0.65rem;
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+      color: var(--text-medium);
+      font-weight: 400;
+      font-size: 1.08rem;
+    }
+
+    .about-signature {
+      font-family: 'Poppins', sans-serif;
+      font-style: italic;
+      font-size: 1.6rem;
+      color: var(--text-dark);
+      margin-top: 2rem;
+    }
+
+    .about-visual {
+      aspect-ratio: 1/0.9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .gallery-item {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 1rem;
+      box-shadow: 0 8px 25px -12px var(--shadow);
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1), box-shadow 0.4s;
+      border: 1px solid var(--border-light);
+      position: relative;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 30px -18px var(--shadow-hover);
+      border-color: var(--accent);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+      cursor: pointer;
+    }
+    
+    .image-title {
+        text-align: left;
+        padding: 15px 5px 5px 5px;
+        font-weight: 500;
+        color: var(--text-dark);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0px 5px 5px 5px;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .action-btn {
       background: none;
       border: none;
-      color: #8fa1b8;
       cursor: pointer;
-      font-size: 1rem;
-      padding: 0.45rem;
-      border-radius: 0.6rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
-      line-height: 1;
+      font-size: 1.2rem;
+      color: var(--text-light);
+      transition: color 0.2s;
     }
 
-    .toggle-pw:hover {
-      color: #2563eb;
-      background: #eef5ff;
+    .action-btn:hover {
+      color: var(--accent);
     }
 
-    .form-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 0.4rem 0 1.6rem;
-      flex-wrap: wrap;
-      gap: 0.6rem;
+    .action-btn.active {
+      color: #e74c3c;
+    }
+    
+    .action-btn.comment-btn.active {
+        color: #3498db;
+    }
+    
+    .action-btn.bookmark-btn.active {
+        color: var(--text-dark);
+    }
+    
+    .comment-section {
+        padding: 10px 5px;
+        border-top: 1px solid var(--border-light);
+        margin-top: 10px;
     }
 
-    .remember {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #3b4a66;
-      cursor: pointer;
-      user-select: none;
+    .comment-input-wrapper {
+        display: none;
+        position: relative;
+        align-items: center;
+        margin-top: 10px;
+    }
+    
+    .comment-input-wrapper.visible {
+        display: flex;
     }
 
-    .remember input {
-      width: 1.05rem;
-      height: 1.05rem;
-      accent-color: #2563eb;
-      cursor: pointer;
-      border-radius: 0.3rem;
+    .comment-input-wrapper input {
+        flex-grow: 1;
+        border: 1px solid var(--border-light);
+        border-radius: 20px;
+        padding: 8px 60px 8px 15px;
+        font-size: 0.9rem;
+        outline: none;
+        width: 100%;
+        background-color: var(--bg-input);
+        color: var(--text-dark);
+    }
+    
+    .comment-input-wrapper input:focus {
+        border-color: var(--accent);
     }
 
-    .forgot {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #2563eb;
-      text-decoration: none;
-      transition: color 0.2s ease;
+    .comment-input-wrapper button {
+        position: absolute;
+        right: 5px;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 6px 12px;
+        border: none;
+        background-color: var(--accent);
+        color: var(--accent-text);
+        border-radius: 16px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+    
+    .comment-list {
+        text-align: left;
+        max-height: 100px;
+        overflow-y: auto;
     }
 
-    .forgot:hover {
-      color: #1e3a8a;
-      text-decoration: underline;
+    .comment {
+        font-size: 0.9rem;
+        color: var(--text-medium);
+        margin-bottom: 5px;
+        word-wrap: break-word;
     }
 
-    .btn-login {
-      width: 100%;
-      padding: 0.95rem;
-      border: none;
-      border-radius: 1rem;
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.55);
-      transition: all 0.22s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      letter-spacing: 0.01em;
+    .comment strong {
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-right: 5px;
     }
-
-    .btn-login:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 30px -10px rgba(37, 99, 235, 0.65);
-    }
-
-    .btn-login:active {
-      transform: translateY(0) scale(0.985);
-      box-shadow: 0 8px 16px -6px rgba(37, 99, 235, 0.5);
-    }
-
-    .btn-login:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .toast-container {
+    
+    /* MODAL STYLES */
+    .image-modal {
       position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.85);
+      z-index: 10000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    
+    .image-modal.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      position: relative;
+    }
+
+    .modal-content img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+
+    /* ===== CONTACT ===== */
+    #contact {
+      background: var(--bg-card);
+      border-radius: 40px;
+      margin-top: 4rem;
+    }
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .contact-info h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 1.8rem;
+      font-size: 1.05rem;
+      color: var(--text-medium);
+    }
+
+    .contact-detail i {
+      width: 1.8rem;
+      font-size: 1.4rem;
+      color: var(--accent);
+    }
+
+    .contact-form {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
-      z-index: 999;
+      gap: 1.2rem;
     }
 
-    .toast {
-      background: #1a2740;
-      color: #fff;
-      padding: 0.85rem 1.2rem;
-      border-radius: 1rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.4);
-      animation: slideIn 0.3s ease;
-      max-width: 340px;
+    .contact-form input,
+    .contact-form textarea {
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: 40px;
+      padding: 1rem 1.5rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border 0.25s, box-shadow 0.25s;
+      color: var(--text-dark);
     }
 
-    .toast.success { background: #15803d; }
-    .toast.error   { background: #b91c1c; }
-    .toast.info    { background: #1e3a8a; }
-    .toast i { font-size: 1.05rem; }
-
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateX(40px); }
-      to   { opacity: 1; transform: translateX(0); }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--accent);
+      box-shadow: none;
     }
 
-    .toast.hide {
-      animation: slideOut 0.3s ease forwards;
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: var(--text-light);
     }
 
-    @keyframes slideOut {
-      to { opacity: 0; transform: translateX(40px); }
+    .contact-form textarea {
+      border-radius: 28px;
+      resize: vertical;
     }
 
-    .hint {
-      font-size: 0.75rem;
-      color: #9aabbf;
-      margin-top: 0.4rem;
+    .contact-form button {
+      align-self: flex-start;
+      padding: 0.9rem 2.8rem;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 40px;
       font-weight: 500;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .contact-form button:hover {
+      background: var(--text-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      text-align: center;
+      padding: 4rem 0 2rem;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      border-top: 1px solid var(--border-light);
+      margin-top: 4rem;
+      background: transparent;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      header {
+        padding: 1rem;
+      }
+      .navbar {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 90px;
+        left: 5%;
+        width: 90%;
+        background: var(--bg-card);
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        padding: 2.5rem 1rem;
+        transform: translateY(-150%);
+        transition: transform 0.4s ease, opacity 0.4s ease;
+        box-shadow: 0 20px 30px -20px var(--shadow);
+        border-radius: 20px;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+      
+      .nav-links li:not(.nav-button) {
+          width: 100%;
+          text-align: center;
+      }
+      
+      .nav-button a {
+          padding: 0.8rem 2rem;
+      }
+
+      .hero-title {
+        font-size: 3.2rem;
+      }
+
+      .hero-title i {
+        font-size: 2.4rem;
+      }
+
+      .about-grid,
+      .contact-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .section-title {
+        font-size: 2.2rem;
+      }
+
+      .container {
+        padding: 0 1.5rem;
+      }
     }
 
     @media (max-width: 480px) {
-      body { padding: 1rem; }
-      .login-card { padding: 2rem 1.4rem 1.8rem; border-radius: 1.6rem; }
-      .brand h1 { font-size: 1.3rem; }
-      .brand-icon { width: 2.8rem; height: 2.8rem; font-size: 1.3rem; }
+       header {
+        padding: 1rem;
+      }
+       .navbar {
+        padding: 0.8rem 1rem;
+      }
+      .hero-title {
+        font-size: 2.6rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="login-card">
-
-    <div class="brand">
-      <div class="brand-icon"><i class="fas fa-photo-film"></i></div>
-      <div>
-        <h1>Media Hub</h1>
-        <p>Upload · View · Manage</p>
-      </div>
+  <!-- loading overlay -->
+  <div class="loader" id="loader">
+    <div class="loader-content">
+      <div class="loader-text"><img src="appppppp-01.png" alt="Meem Art Logo" style="width: 150px;"></div>
+      <div class="loader-line"></div>
     </div>
-
-    <div class="welcome">
-      <h2>Welcome back 👋</h2>
-      <p>Sign in to access your media library.</p>
+  </div>
+  
+  <div class="image-modal" id="imageModal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModal"><i class="fas fa-times"></i></button>
+      <img src="" alt="Full-screen view" id="modalImage">
     </div>
-
-    <form id="loginForm" novalidate>
-      <div class="field">
-        <label for="username">Username</label>
-        <div class="input-wrap">
-          <i class="fas fa-user"></i>
-          <input type="text" id="username" name="username" placeholder="Enter your username" autocomplete="username" required>
-        </div>
-        <div class="hint" id="usernameHint">Use the credentials provided.</div>
-      </div>
-
-      <div class="field">
-        <label for="password">Password</label>
-        <div class="input-wrap">
-          <i class="fas fa-lock"></i>
-          <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
-          <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">
-            <i class="fas fa-eye" id="eyeIcon"></i>
-          </button>
-        </div>
-        <div class="hint" id="pwHint">Case-sensitive.</div>
-      </div>
-
-      <div class="form-row">
-        <label class="remember">
-          <input type="checkbox" id="remember" checked>
-          Remember me
-        </label>
-        <a href="#" class="forgot" id="forgotLink">Forgot password?</a>
-      </div>
-
-      <button type="submit" class="btn-login" id="loginBtn">
-        <i class="fas fa-arrow-right-to-bracket"></i> Sign in
-      </button>
-    </form>
-
   </div>
 
-  <div class="toast-container" id="toastContainer"></div>
+  <!-- main navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="#" class="logo"><img src="appppppp-01.png" alt="Meem Art">Meem Art</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#calligraphy">Calligraphy</a></li>
+        <li><a href="#drawings">Drawings</a></li>
+        <li class="nav-button"><a href="#contact">Contact Us</a></li>
+      </ul>
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </nav>
+  </header>
 
-  <div id="app-content" style="display: none;">
-    <h1>Welcome to the Media Hub!</h1>
-  </div>
+  <main>
 
-  <script src="main.js"></script>
+    <!-- home / hero -->
+    <section id="home">
+      <div class="hero">
+        <div class="hero-video-bg">
+            <video autoplay loop muted playsinline src="Writing_Arabic_calligraphy_dce10f3b.mp4"></video>
+        </div>
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Modern<br>calligraphy
+            <i>with soul</i>
+          </h1>
+          <p class="hero-desc">
+            Where ink meets emotion. Hand-lettered stories, bespoke wedding suites,
+            and contemporary script that speaks your language.
+          </p>
+          <a href="#calligraphy" class="btn">View the gallery</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+        <!-- about -->
+        <section id="about">
+          <div class="section-sub">behind the ink</div>
+          <h2 class="section-title">About the artist</h2>
+          <div class="about-grid">
+            <div class="about-text">
+              <p>I'm Muhammed Nafih, the artist behind Meem Art. I specialize in Arabic calligraphy and Islamic art, blending traditional techniques with a modern aesthetic to create unique and meaningful pieces.</p>
+              <p>My work is a celebration of Arabic culture and artistic expression. I strive to create visually stunning designs that are not only beautiful but also resonate with the soul.</p>
+              <p>Whether it's a custom piece for your home or a special gift, I pour my heart and soul into every creation. Explore my gallery and feel free to reach out for commissions or collaborations.</p>
+              <div class="contact-detail">
+                <i class="fas fa-phone-alt"></i>
+                <span>+919072506768 , +919995183745</span>
+              </div>
+              <div class="contact-detail">
+                <i class="fas fa-envelope"></i>
+                <span>muhammadnafih256@gmail.com</span>
+              </div>
+              <div class="contact-detail">
+                <i class="fab fa-instagram"></i>
+                <span>_meemart_</span>
+              </div>
+              <div class="about-signature">— Muhammed Nafih</div>
+            </div>
+            <div class="about-visual">
+              <img src="appppppp-01.png" alt="Meem Art Logo" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+          </div>
+        </section>
+
+        <!-- calligraphy gallery -->
+        <section id="calligraphy">
+          <div class="section-sub">selected works</div>
+          <h2 class="section-title">Calligraphy</h2>
+          <div class="gallery-grid">
+            <div class="gallery-item">
+              <img src="IMG_20260502_100520460_HDR_PORTRAIT.jpg" alt="Calligraphy 1">
+              <div class="image-title">Calligraphy Piece 1</div>
+              <div class="actions">
+                <div class="action-buttons">
+                    <button class="action-btn like-btn"><i class="far fa-heart"></i></button>
+                    <button class="action-btn comment-btn"><i class="far fa-comment"></i></button>
+                </div>
+                <button class="action-btn bookmark-btn"><i class="far fa-bookmark"></i></button>
+              </div>
+              <div class="comment-section">
+                <div class="comment-list"></div>
+                <div class="comment-input-wrapper">
+                  <input type="text" placeholder="Add a comment...">
+                  <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img src="IMG_20260502_101119525_HDR_PORTRAIT.jpg" alt="Calligraphy 2">
+              <div class="image-title">Calligraphy Piece 2</div>
+              <div class="actions">
+                <div class="action-buttons">
+                    <button class="action-btn like-btn"><i class="far fa-heart"></i></button>
+                    <button class="action-btn comment-btn"><i class="far fa-comment"></i></button>
+                </div>
+                <button class="action-btn bookmark-btn"><i class="far fa-bookmark"></i></button>
+              </div>
+              <div class="comment-section">
+                <div class="comment-list"></div>
+                <div class="comment-input-wrapper">
+                  <input type="text" placeholder="Add a comment...">
+                  <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img src="IMG_20260502_101354097_HDR_PORTRAIT.jpg" alt="Calligraphy 3">
+              <div class="image-title">Calligraphy Piece 3</div>
+              <div class="actions">
+                <div class="action-buttons">
+                    <button class="action-btn like-btn"><i class="far fa-heart"></i></button>
+                    <button class="action-btn comment-btn"><i class="far fa-comment"></i></button>
+                </div>
+                <button class="action-btn bookmark-btn"><i class="far fa-bookmark"></i></button>
+              </div>
+              <div class="comment-section">
+                <div class="comment-list"></div>
+                <div class="comment-input-wrapper">
+                  <input type="text" placeholder="Add a comment...">
+                  <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img src="IMG_20260502_101438561_HDR_PORTRAIT.jpg" alt="Calligraphy 4">
+              <div class="image-title">Calligraphy Piece 4</div>
+              <div class="actions">
+                <div class="action-buttons">
+                    <button class="action-btn like-btn"><i class="far fa-heart"></i></button>
+                    <button class="action-btn comment-btn"><i class="far fa-comment"></i></button>
+                </div>
+                <button class="action-btn bookmark-btn"><i class="far fa-bookmark"></i></button>
+              </div>
+              <div class="comment-section">
+                <div class="comment-list"></div>
+                <div class="comment-input-wrapper">
+                  <input type="text" placeholder="Add a comment...">
+                  <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img src="IMG_20251210_154852572~2.jpg" alt="Calligraphy 5">
+              <div class="image-title">Calligraphy Piece 5</div>
+              <div class="actions">
+                <div class="action-buttons">
+                    <button class="action-btn like-btn"><i class="far fa-heart"></i></button>
+                    <button class="action-btn comment-btn"><i class="far fa-comment"></i></button>
+                </div>
+                <button class="action-btn bookmark-btn"><i class="far fa-bookmark"></i></button>
+              </div>
+              <div class="comment-section">
+                <div class="comment-list"></div>
+                <div class="comment-input-wrapper">
+                  <input type="text" placeholder="Add a comment...">
+                  <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+              </div>
+            </div>
+           
+          </div>
+        </section> 
+
+        <section id="drawings">
+          <div class="section-sub">selected works</div>
+          <h2 class="section-title">Drawings</h2>
+          <div class="gallery-grid">
+            <div class="gallery-item">
+              <img src="20260825_065125.jpg" alt="Drawing 1">
+              <div class="image-title">Drawing 1</div>
+              <div class="actions">
+                <div class="action-buttons">
+                    <button class="action-btn like-btn"><i class="far fa-heart"></i></button>
+                    <button class="action-btn comment-btn"><i class="far fa-comment"></i></button>
+                </div>
+                <button class="action-btn bookmark-btn"><i class="far fa-bookmark"></i></button>
+              </div>
+               <div class="comment-section">
+                <div class="comment-list"></div>
+                <div class="comment-input-wrapper">
+                  <input type="text" placeholder="Add a comment...">
+                  <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img src="file_00000000bb10820897595579916e1544.png" alt="Drawing 2">
+              <div class="image-title">Drawing 2</div>
+              <div class="actions">
+                <div class="action-buttons">
+                    <button class="action-btn like-btn"><i class="far fa-heart"></i></button>
+                    <button class="action-btn comment-btn"><i class="far fa-comment"></i></button>
+                </div>
+                <button class="action-btn bookmark-btn"><i class="far fa-bookmark"></i></button>
+              </div>
+               <div class="comment-section">
+                <div class="comment-list"></div>
+                <div class="comment-input-wrapper">
+                  <input type="text" placeholder="Add a comment...">
+                  <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img src="Framed Graphite Portrait with Signature.png" alt="Drawing 3">
+              <div class="image-title">Drawing 3</div>
+              <div class="actions">
+                <div class="action-buttons">
+                    <button class="action-btn like-btn"><i class="far fa-heart"></i></button>
+                    <button class="action-btn comment-btn"><i class="far fa-comment"></i></button>
+                </div>
+                <button class="action-btn bookmark-btn"><i class="far fa-bookmark"></i></button>
+              </div>
+               <div class="comment-section">
+                <div class="comment-list"></div>
+                <div class="comment-input-wrapper">
+                  <input type="text" placeholder="Add a comment...">
+                  <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img src="IMG-20260503-WA0014.jpg" alt="Drawing 4">
+              <div class="actions">
+                <div class="action-buttons">
+                    <button class="action-btn like-btn"><i class="far fa-heart"></i></button>
+                    <button class="action-btn comment-btn"><i class="far fa-comment"></i></button>
+                </div>
+                <button class="action-btn bookmark-btn"><i class="far fa-bookmark"></i></button>
+              </div>
+               <div class="comment-section">
+                <div class="comment-list"></div>
+                <div class="comment-input-wrapper">
+                  <input type="text" placeholder="Add a comment...">
+                  <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="gallery-item">
+               <img src="file_000000004c387207a1b04e96c844a81c.png" alt="Drawing 5">
+               <div class="image-title">Drawing 5</div>
+               <div class="actions">
+                <div class="action-buttons">
+                    <button class="action-btn like-btn"><i class="far fa-heart"></i></button>
+                    <button class="action-btn comment-btn"><i class="far fa-comment"></i></button>
+                </div>
+                <button class="action-btn bookmark-btn"><i class="far fa-bookmark"></i></button>
+              </div>
+               <div class="comment-section">
+                <div class="comment-list"></div>
+                <div class="comment-input-wrapper">
+                  <input type="text" placeholder="Add a comment...">
+                  <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+    </div>
+    <!-- contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info">
+                  <div class="section-sub">let's create</div>
+                  <h2 class="section-title">Contact</h2>
+                  <div class="contact-detail">
+                    <i class="fas fa-envelope"></i>
+                    <span>muhammadnafih256@gmail.com</span>
+                  </div>
+                  <div class="contact-detail">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+919072506768 , +919995183745</span>
+                  </div>
+                  <div class="contact-detail">
+                    <i class="fas fa-map-pin"></i>
+                    <span>Manjeri , Thuvvur</span>
+                  </div>
+                  <div class="contact-detail">
+                    <i class="fab fa-instagram"></i>
+                    <span>_meemart_</span>
+                  </div>
+                </div>
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! This is a demo — your message would be sent here.');">
+                  <input type="text" placeholder="Your name" required />
+                  <input type="email" placeholder="Email address" required />
+                  <textarea rows="3" placeholder="Tell me about your project..."></textarea>
+                  <button type="submit">Send message</button>        
+                </form>
+            </div>
+        </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="footer container">
+    <p>© 2025 MEEM ART — modern calligraphy studio. All letters handcrafted.</p>
+  </footer>
+
+  <!-- javascript: loading & menu -->
+  <script>
+    (function() {
+      window.addEventListener('load', function() {
+        const loader = document.getElementById('loader');
+        setTimeout(() => {
+          loader.classList.add('hidden');
+        }, 600);
+      });
+
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', function() {
+          navLinks.classList.toggle('active');
+          const icon = menuToggle.querySelector('i');
+          if (navLinks.classList.contains('active')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+          } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+          link.addEventListener('click', () => {
+            if (window.innerWidth < 900) {
+                navLinks.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll('.action-btn').forEach(button => {
+        button.addEventListener('click', (e) => {
+          e.stopPropagation();
+          
+          const galleryItem = button.closest('.gallery-item');
+
+          if (button.classList.contains('comment-btn')) {
+            const commentInput = galleryItem.querySelector('.comment-input-wrapper');
+            commentInput.classList.toggle('visible');
+            if(commentInput.classList.contains('visible')) {
+                commentInput.querySelector('input').focus();
+            }
+          } else {
+              button.classList.toggle('active');
+              const icon = button.querySelector('i');
+              if (button.classList.contains('active')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+              } else {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+              }
+          }
+        });
+      });
+      
+      document.querySelectorAll('.comment-section button').forEach(postButton => {
+        postButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const wrapper = postButton.closest('.comment-input-wrapper');
+            const input = wrapper.querySelector('input');
+            const galleryItem = postButton.closest('.gallery-item');
+            const commentList = galleryItem.querySelector('.comment-list');
+            
+            if (input.value.trim()) {
+                const newComment = document.createElement('div');
+                newComment.classList.add('comment');
+                newComment.innerHTML = `<strong>You:</strong> ${input.value.trim()}`;
+                commentList.appendChild(newComment);
+                input.value = '';
+            }
+        });
+      });
+      
+      const imageModal = document.getElementById('imageModal');
+      const modalImage = document.getElementById('modalImage');
+      const closeModal = document.getElementById('closeModal');
+
+      document.querySelectorAll('.gallery-item img').forEach(image => {
+        image.addEventListener('click', () => {
+          const src = image.getAttribute('src');
+          modalImage.setAttribute('src', src);
+          imageModal.classList.add('visible');
+        });
+      });
+
+      const hideModal = () => {
+        imageModal.classList.remove('visible');
+      }
+
+      closeModal.addEventListener('click', hideModal);
+      imageModal.addEventListener('click', (e) => {
+        if (e.target === imageModal) {
+          hideModal();
+        }
+      });
+
+
+    })();
+  </script>
+
 </body>
 </html>
